@@ -1,0 +1,35 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - run: go mod tidy
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build -o termglow.exe ./cmd/termglow
+      - name: Check CLI passthrough, exit status and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(./termglow.exe --raw -- echo hello)" = hello
+          status=0
+          ./termglow.exe -- bash -c 'echo first; echo ERROR >&2; exit 7' >summary 2>log || status=$?
+          test "$status" = 7
+          grep -q 'exit 7' summary
+          grep -q 'errors 1' summary
+          printf 'first\nERROR\n' | diff - log
+          status=0
+          ./termglow.exe --raw-on-error=false -- bash -c 'echo hidden; exit 5' >summary 2>log || status=$?
+          test "$status" = 5
+          test ! -s log

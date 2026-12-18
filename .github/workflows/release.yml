@@ -1,0 +1,33 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Resolve modules outside the tagged working tree
+        run: |
+          cp go.mod "$RUNNER_TEMP/release.mod"
+          if [ -f go.sum ]; then cp go.sum "$RUNNER_TEMP/release.sum"; fi
+          go mod tidy -modfile="$RUNNER_TEMP/release.mod"
+          echo "GOFLAGS=-modfile=$RUNNER_TEMP/release.mod" >> "$GITHUB_ENV"
+      - run: go test ./...
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: '~> v2'
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
