@@ -1,0 +1,30 @@
+version: 2
+project_name: termglow
+
+builds:
+  - main: ./cmd/termglow
+    binary: termglow
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [README.md, LICENSE]
+
+checksum:
+  name_template: checksums.txt
+
+# Optional after creating the tap and supplying HOMEBREW_TAP_TOKEN.
+# homebrew_casks:
+#   - name: termglow
+#     repository:
+#       owner: dfjskdfds
+#       name: homebrew-tap
+#       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+#     homepage: https://github.com/dfjskdfds/termglow
+#     description: Live progress and summaries for terminal commands
+#     binaries: [termglow]
