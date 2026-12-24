@@ -9,7 +9,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/dfjskdfds/termglow/internal/parser"
+	"github.com/blazze-dev/termglow/internal/parser"
 )
 
 type phase struct {

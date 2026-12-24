@@ -22,9 +22,9 @@ checksum:
 # homebrew_casks:
 #   - name: termglow
 #     repository:
-#       owner: dfjskdfds
+#       owner: blazze-dev
 #       name: homebrew-tap
 #       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
-#     homepage: https://github.com/dfjskdfds/termglow
+#     homepage: https://github.com/blazze-dev/termglow
 #     description: Live progress and summaries for terminal commands
 #     binaries: [termglow]

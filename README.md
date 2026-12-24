@@ -4,27 +4,25 @@
 
 Wrap a build, test run, or download in a live terminal panel. Follow the latest ten lines, spot warnings, and see how long the command took. If it fails, the full log comes back automatically.
 
-<!-- [DEMO GIF HERE] -->
+```text
+╭────────────────────────────────────────────────╮
+│ ✓ complete  ·  exit 0  ·  sh                   │
+│ 1.913s  ·  lines 8  ·  errors 0  ·  warnings 1 │
+│ Output lines by step                           │
+│ ####              2  Step 1/2 prepare          │
+│ ##############    6  Step 2/2 build            │
+╰────────────────────────────────────────────────╯
+```
 
 ## Install
 
-From the project root with Go 1.23 or later, run
+With Go 1.23 or later, run
 
 ```sh
-go mod tidy
-go install ./cmd/termglow
+go install github.com/blazze-dev/termglow/cmd/termglow@main
 ```
 
-Add your Go bin directory to PATH. For a local build, `make build` writes the executable to `bin/`. You can also run `make install` or `make test`.
-
-Install directly from GitHub with Go 1.23 or later.
-
-```sh
-go install github.com/dfjskdfds/termglow/cmd/termglow@main
-
-# Homebrew placeholder, pending tap setup
-brew install --cask dfjskdfds/tap/termglow
-```
+Add your Go bin directory to PATH. To build from a clone instead, run `make build`, which writes the executable to `bin/`. You can also run `make install` or `make test`.
 
 ## Usage
 
@@ -78,7 +76,7 @@ Replay uses a temporary file removed on normal return. Allow disk space for the 
 
 ## Development
 
-Run `go mod tidy` on first checkout and commit the resulting `go.mod` and `go.sum` before publishing. Run `go fmt ./...`, `go vet ./...`, and `go test ./...` before submitting changes.
+Run `go fmt ./...`, `go vet ./...`, and `go test ./...` before submitting changes.
 
 - `cmd/termglow` handles flags, replay, and process exit.
 - `internal/runner` streams child output and handles CR, LF, and CRLF.

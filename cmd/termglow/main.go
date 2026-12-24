@@ -11,8 +11,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/dfjskdfds/termglow/internal/runner"
-	"github.com/dfjskdfds/termglow/internal/ui"
+	"github.com/blazze-dev/termglow/internal/runner"
+	"github.com/blazze-dev/termglow/internal/ui"
 )
 
 func main() {
